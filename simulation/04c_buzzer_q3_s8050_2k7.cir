@@ -1,0 +1,55 @@
+* ==============================================================================
+* SmartWaterPump V2.2 - Simulation 4C: Q3 (S8050) + MLT-8540H 2.7kHz Buzzer + 1N4148
+* Solver: Ngspice 44.2 (Real Transient SPICE)
+* Topology (exact V2.2 schematic):
+*   BUZZ_PWM (GPIO20, 3.3V 2.7kHz 50% duty) -> R21(1k) -> Q3.B (S8050 J3Y)
+*   R22(10k) pull-down on BUZZ_PWM; Q3.E=GND; Q3.C=BUZZ_NEG
+*   3.3V -> BZ1 (MLT-8540H: R_coil=16 Ohm, L_coil=1.2mH) -> BUZZ_NEG
+*   D3 (1N4148WS): K=3.3V, A=BUZZ_NEG
+* Comparison:
+*   Branch P (Protected): With D3 (1N4148WS) -> clean ~4.15V clamp, 0 spike
+*   Branch U (Unprotected): Without D3 -> high-voltage inductive spike >> 25V V_CEO!
+* ==============================================================================
+
+.model Q_S8050 NPN(IS=1.5e-14 BF=250 VAF=100 IKF=0.5 ISE=1e-13 NE=1.5
++ BR=5 RC=0.45 RB=8 RE=0.15 CJE=25p CJC=10p TF=0.5n TR=15n)
+.model D_1N4148 D(IS=2.52n RS=0.568 N=1.752 BV=100 IBV=100u CJO=4p TT=5.76n)
+
+V3v3 vdd 0 DC 3.30
+
+* 2.7kHz PWM Drive (period = 370.37us, 50% duty = 185.185us)
+Vpwm buzz_pwm 0 PULSE(0 3.3 50u 20n 20n 185.185u 370.37u)
+R22  buzz_pwm 0 10k
+
+* --- Branch P: V2.2 Real Circuit WITH D3 (1N4148WS) Freewheel Diode ---
+R21_p buzz_pwm base_p 1k
+Q3_p  buzz_neg_p base_p 0 Q_S8050
+R_bz_p vdd bz_mid_p 16.0
+L_bz_p bz_mid_p buzz_neg_p 1.2m IC=0
+D3_p  buzz_neg_p vdd D_1N4148
+
+* --- Branch U: Comparison WITHOUT D3 (1N4148WS) ---
+R21_u buzz_pwm base_u 1k
+Q3_u  buzz_neg_u base_u 0 Q_S8050
+R_bz_u vdd bz_mid_u 16.0
+L_bz_u bz_mid_u buzz_neg_u 1.2m IC=0
+* Small realistic parasitic capacitance across coil/PCB (50pF)
+C_par_u vdd buzz_neg_u 50p
+
+.options reltol=1e-4 abstol=1e-10 vntol=1e-6 method=gear
+.tran 0.2u 1.6m 0 0.2u UIC
+
+.meas tran vc_p_max   MAX v(buzz_neg_p) FROM=0.4m TO=1.6m
+.meas tran vc_p_min   MIN v(buzz_neg_p) FROM=0.4m TO=1.6m
+.meas tran vc_u_max   MAX v(buzz_neg_u) FROM=0.4m TO=1.6m
+.meas tran ibz_p_max  MAX i(L_bz_p)     FROM=0.4m TO=1.6m
+.meas tran ibz_p_avg  AVG i(L_bz_p)     FROM=0.4m TO=1.6m
+.meas tran ibase_on   MAX par('(v(buzz_pwm)-v(base_p))/1000') FROM=0.4m TO=1.6m
+
+.control
+set filetype=ascii
+run
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/04c_buzzer_2k7_waveforms.csv v(buzz_pwm) v(buzz_neg_p) v(buzz_neg_u) i(L_bz_p)
+quit
+.endc
+.end

@@ -1,0 +1,467 @@
+{
+    "version":  "V2.2",
+    "schDrcCount":  0,
+    "schDrc":  [
+
+               ],
+    "pcbCompCount":  59,
+    "pcbDrc":  {
+                   "state":  "passed",
+                   "totalCount":  0,
+                   "groups":  [
+                                  {
+                                      "name":  "Clearance Error",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Clearance Error in the same footprint",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Physical Error",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Differential Pair Error",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Connection Error",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Netlist Error",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Panel Interference",
+                                      "count":  0
+                                  },
+                                  {
+                                      "name":  "Creepage Error",
+                                      "count":  0
+                                  }
+                              ],
+                   "violations":  [
+
+                                  ]
+               },
+    "ratlinesTotal":  0,
+    "powerAudit":  {
+                       "VBUS_5V":  {
+                                       "segCount":  30,
+                                       "minWidthMil":  15,
+                                       "maxWidthMil":  30,
+                                       "narrowCount":  5,
+                                       "maxNarrowLenMil":  31.5,
+                                       "viaCount":  3,
+                                       "viaHolesMil":  [
+                                                           16,
+                                                           16,
+                                                           16
+                                                       ],
+                                       "viaDiasMil":  [
+                                                          28,
+                                                          28,
+                                                          28
+                                                      ]
+                                   },
+                       "VBAT":  {
+                                    "segCount":  21,
+                                    "minWidthMil":  15,
+                                    "maxWidthMil":  30,
+                                    "narrowCount":  5,
+                                    "maxNarrowLenMil":  29.5,
+                                    "viaCount":  0,
+                                    "viaHolesMil":  [
+
+                                                    ],
+                                    "viaDiasMil":  [
+
+                                                   ]
+                                },
+                       "VBAT_SW":  {
+                                       "segCount":  51,
+                                       "minWidthMil":  15,
+                                       "maxWidthMil":  30,
+                                       "narrowCount":  10,
+                                       "maxNarrowLenMil":  31.5,
+                                       "viaCount":  9,
+                                       "viaHolesMil":  [
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16,
+                                                           16
+                                                       ],
+                                       "viaDiasMil":  [
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28,
+                                                          28
+                                                      ]
+                                   },
+                       "5V_PUMP":  {
+                                       "segCount":  20,
+                                       "minWidthMil":  30,
+                                       "maxWidthMil":  30,
+                                       "narrowCount":  0,
+                                       "maxNarrowLenMil":  0,
+                                       "viaCount":  3,
+                                       "viaHolesMil":  [
+                                                           16,
+                                                           16,
+                                                           16
+                                                       ],
+                                       "viaDiasMil":  [
+                                                          28,
+                                                          28,
+                                                          28
+                                                      ]
+                                   },
+                       "PUMP_NEG":  {
+                                        "segCount":  18,
+                                        "minWidthMil":  15,
+                                        "maxWidthMil":  30,
+                                        "narrowCount":  2,
+                                        "maxNarrowLenMil":  25.6,
+                                        "viaCount":  0,
+                                        "viaHolesMil":  [
+
+                                                        ],
+                                        "viaDiasMil":  [
+
+                                                       ]
+                                    },
+                       "BOOST_SW":  {
+                                        "segCount":  7,
+                                        "minWidthMil":  15,
+                                        "maxWidthMil":  30,
+                                        "narrowCount":  2,
+                                        "maxNarrowLenMil":  29.5,
+                                        "viaCount":  0,
+                                        "viaHolesMil":  [
+
+                                                        ],
+                                        "viaDiasMil":  [
+
+                                                       ]
+                                    },
+                       "3V3":  {
+                                   "segCount":  45,
+                                   "minWidthMil":  18,
+                                   "maxWidthMil":  18,
+                                   "narrowCount":  45,
+                                   "maxNarrowLenMil":  568.9,
+                                   "viaCount":  4,
+                                   "viaHolesMil":  [
+                                                       16,
+                                                       16,
+                                                       12,
+                                                       16
+                                                   ],
+                                   "viaDiasMil":  [
+                                                      28,
+                                                      28,
+                                                      24,
+                                                      28
+                                                  ]
+                               }
+                   },
+    "fullNetMap":  {
+                       "BZ1":  {
+                                   "1":  "3V3",
+                                   "2":  "BUZZ_NEG",
+                                   "3":  "NC",
+                                   "4":  "NC"
+                               },
+                       "C1":  {
+                                  "1":  "GND",
+                                  "2":  "VBUS_5V"
+                              },
+                       "C10":  {
+                                   "1":  "GND",
+                                   "2":  "BAT_ADC"
+                               },
+                       "C11":  {
+                                   "1":  "GND",
+                                   "2":  "EC_SW"
+                               },
+                       "C12":  {
+                                   "1":  "GND",
+                                   "2":  "EC_A"
+                               },
+                       "C13":  {
+                                   "1":  "GND",
+                                   "2":  "EC_B"
+                               },
+                       "C2":  {
+                                  "1":  "GND",
+                                  "2":  "VBAT"
+                              },
+                       "C3":  {
+                                  "1":  "GND",
+                                  "2":  "VBAT_SW"
+                              },
+                       "C4":  {
+                                  "1":  "GND",
+                                  "2":  "3V3"
+                              },
+                       "C5":  {
+                                  "1":  "GND",
+                                  "2":  "3V3"
+                              },
+                       "C6":  {
+                                  "1":  "GND",
+                                  "2":  "VBAT_SW"
+                              },
+                       "C7":  {
+                                  "1":  "GND",
+                                  "2":  "5V_PUMP"
+                              },
+                       "C8":  {
+                                  "1":  "5V_PUMP",
+                                  "2":  "GND"
+                              },
+                       "C9":  {
+                                  "1":  "PUMP_NEG",
+                                  "2":  "5V_PUMP"
+                              },
+                       "D1":  {
+                                  "1":  "5V_PUMP",
+                                  "2":  "BOOST_SW"
+                              },
+                       "D2":  {
+                                  "1":  "5V_PUMP",
+                                  "2":  "PUMP_NEG"
+                              },
+                       "D3":  {
+                                  "1":  "3V3",
+                                  "2":  "BUZZ_NEG"
+                              },
+                       "EC1":  {
+                                   "6":  "GND",
+                                   "7":  "GND",
+                                   "A":  "EC_A",
+                                   "C":  "GND",
+                                   "B":  "EC_B",
+                                   "D":  "EC_SW",
+                                   "E":  "GND"
+                               },
+                       "J1":  {
+                                  "1":  "VBAT",
+                                  "2":  "GND"
+                              },
+                       "J2":  {
+                                  "1":  "5V_PUMP",
+                                  "2":  "PUMP_NEG"
+                              },
+                       "J3":  {
+                                  "1":  "EC_SW",
+                                  "2":  "EC_A",
+                                  "3":  "EC_B",
+                                  "4":  "NC",
+                                  "5":  "NC",
+                                  "6":  "OLED_SCL",
+                                  "7":  "BUZZ_PWM",
+                                  "8":  "NC"
+                              },
+                       "J4":  {
+                                  "1":  "NC",
+                                  "2":  "GND",
+                                  "3":  "3V3",
+                                  "4":  "OLED_SDA",
+                                  "5":  "PUMP_CTRL",
+                                  "6":  "NC",
+                                  "7":  "NIGHT_LED",
+                                  "8":  "BAT_ADC"
+                              },
+                       "J5":  {
+                                  "1":  "GND",
+                                  "2":  "3V3",
+                                  "3":  "OLED_SCL",
+                                  "4":  "OLED_SDA"
+                              },
+                       "L1":  {
+                                  "1":  "VBAT_SW",
+                                  "2":  "BOOST_SW"
+                              },
+                       "LED1":  {
+                                    "1":  "CHG_LED",
+                                    "2":  "$1N157"
+                                },
+                       "LED2":  {
+                                    "1":  "$1N160",
+                                    "2":  "FULL_LED"
+                                },
+                       "LED3":  {
+                                    "1":  "$1N248",
+                                    "2":  "$1N249"
+                                },
+                       "Q1":  {
+                                  "1":  "$1N200",
+                                  "2":  "GND",
+                                  "3":  "PUMP_NEG"
+                              },
+                       "Q2":  {
+                                  "1":  "$1N252",
+                                  "2":  "GND",
+                                  "3":  "$1N249"
+                              },
+                       "Q3":  {
+                                  "1":  "$1N261",
+                                  "2":  "GND",
+                                  "3":  "BUZZ_NEG"
+                              },
+                       "Q4":  {
+                                  "1":  "PWR_GATE",
+                                  "2":  "VBAT",
+                                  "3":  "VBAT_SW"
+                              },
+                       "R1":  {
+                                  "1":  "GND",
+                                  "2":  "USB_CC1"
+                              },
+                       "R10":  {
+                                   "1":  "GND",
+                                   "2":  "PUMP_CTRL"
+                               },
+                       "R11":  {
+                                   "1":  "BAT_ADC",
+                                   "2":  "VBAT_SW"
+                               },
+                       "R12":  {
+                                   "1":  "GND",
+                                   "2":  "BAT_ADC"
+                               },
+                       "R13":  {
+                                   "1":  "OLED_SCL",
+                                   "2":  "3V3"
+                               },
+                       "R14":  {
+                                   "1":  "OLED_SDA",
+                                   "2":  "3V3"
+                               },
+                       "R15":  {
+                                   "1":  "EC_SW",
+                                   "2":  "3V3"
+                               },
+                       "R16":  {
+                                   "1":  "EC_A",
+                                   "2":  "3V3"
+                               },
+                       "R17":  {
+                                   "1":  "EC_B",
+                                   "2":  "3V3"
+                               },
+                       "R18":  {
+                                   "1":  "$1N248",
+                                   "2":  "VBAT_SW"
+                               },
+                       "R19":  {
+                                   "1":  "NIGHT_LED",
+                                   "2":  "$1N252"
+                               },
+                       "R2":  {
+                                  "1":  "GND",
+                                  "2":  "USB_CC2"
+                              },
+                       "R20":  {
+                                   "1":  "GND",
+                                   "2":  "NIGHT_LED"
+                               },
+                       "R21":  {
+                                   "1":  "BUZZ_PWM",
+                                   "2":  "$1N261"
+                               },
+                       "R22":  {
+                                   "1":  "GND",
+                                   "2":  "BUZZ_PWM"
+                               },
+                       "R23":  {
+                                   "1":  "PWR_GATE",
+                                   "2":  "VBAT"
+                               },
+                       "R3":  {
+                                  "1":  "GND",
+                                  "2":  "TP_PROG"
+                              },
+                       "R4":  {
+                                  "1":  "$1N157",
+                                  "2":  "VBUS_5V"
+                              },
+                       "R5":  {
+                                  "1":  "$1N160",
+                                  "2":  "VBUS_5V"
+                              },
+                       "R6":  {
+                                  "1":  "BOOST_FB",
+                                  "2":  "5V_PUMP"
+                              },
+                       "R7":  {
+                                  "1":  "GND",
+                                  "2":  "BOOST_FB"
+                              },
+                       "R8":  {
+                                  "1":  "PUMP_CTRL",
+                                  "2":  "$1N200"
+                              },
+                       "R9":  {
+                                  "1":  "PUMP_CTRL",
+                                  "2":  "BOOST_EN"
+                              },
+                       "SW1":  {
+                                   "1":  "GND",
+                                   "2":  "PWR_GATE",
+                                   "3":  "NC",
+                                   "4":  "GND",
+                                   "5":  "GND",
+                                   "6":  "GND",
+                                   "7":  "GND"
+                               },
+                       "U1":  {
+                                  "1":  "GND",
+                                  "2":  "TP_PROG",
+                                  "3":  "GND",
+                                  "4":  "VBUS_5V",
+                                  "5":  "VBAT",
+                                  "6":  "FULL_LED",
+                                  "7":  "CHG_LED",
+                                  "8":  "VBUS_5V",
+                                  "9":  "GND"
+                              },
+                       "U2":  {
+                                  "1":  "VBAT_SW",
+                                  "2":  "GND",
+                                  "3":  "VBAT_SW",
+                                  "4":  "NC",
+                                  "5":  "3V3"
+                              },
+                       "U3":  {
+                                  "1":  "BOOST_SW",
+                                  "2":  "GND",
+                                  "3":  "BOOST_FB",
+                                  "4":  "BOOST_EN",
+                                  "5":  "VBAT_SW",
+                                  "6":  "NC"
+                              },
+                       "USB1":  {
+                                    "0":  "GND",
+                                    "1":  "GND",
+                                    "2":  "VBUS_5V",
+                                    "3":  "USB_CC1",
+                                    "4":  "USB_CC2",
+                                    "5":  "VBUS_5V",
+                                    "6":  "GND"
+                                }
+                   }
+}

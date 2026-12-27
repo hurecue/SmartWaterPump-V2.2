@@ -1,0 +1,16 @@
+# PlatformIO / Arduino build artifacts
+.pio/
+.vscode/
+build/
+*.elf
+*.bin
+
+# Large regenerable raw SPICE waveform dumps
+simulation/*.csv
+simulation/*.raw
+
+# OS & temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

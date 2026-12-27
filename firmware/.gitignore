@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+arduino_sketch/
+wokwi_web/
+*.bak
+*.tmp

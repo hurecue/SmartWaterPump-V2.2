@@ -1,0 +1,789 @@
+{
+  "boost_4u7_1p5A_5v0_cd54": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.2776,
+      "d_nom": 0.3636,
+      "d_max": 0.484
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 231.33,
+      "t_off_ns": 602.0,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9956,
+      "vout_max_timer_v": 37.625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 403.33,
+      "t_off_ns": 430.0,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 2.854,
+      "vout_max_timer_v": 26.875,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 30.054,
+      "max_recommended_crossover_khz": 6.011
+    },
+    "inductor": {
+      "used_uh": 4.7,
+      "recommended_uh": 1.193,
+      "i_l_avg_max_a": 3.3802,
+      "i_ripple_pp_a": 0.2574,
+      "i_peak_a": 3.5089,
+      "i_rms_a": 3.381,
+      "min_isat_recommended_a": 4.386,
+      "min_idc_recommended_a": 3.888
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 12.1,
+      "ripple_cap_mvpp": 1.23,
+      "ripple_esr_mvpp": 52.634,
+      "ripple_total_mvpp": 53.864
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.0743
+    },
+    "findings": [
+      "Inductor I_sat (2.50 A) lacks 20% margin above I_peak (3.51 A).",
+      "Inductor I_dc (2.20 A) lacks 10% margin above I_rms (3.38 A).",
+      "Low RHPZ frequency (30.05 kHz); keep loop crossover <= 6.01 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 4.7000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2167u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.0000\nRload out 0 3.3333\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "boost_4u7_2p0A_5v0_cd54": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.286,
+      "d_nom": 0.371,
+      "d_max": 0.49
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 238.33,
+      "t_off_ns": 595.0,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9491,
+      "vout_max_timer_v": 37.1875,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 408.33,
+      "t_off_ns": 425.0,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 2.8208,
+      "vout_max_timer_v": 26.5625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 22.019,
+      "max_recommended_crossover_khz": 4.404
+    },
+    "inductor": {
+      "used_uh": 4.7,
+      "recommended_uh": 0.885,
+      "i_l_avg_max_a": 4.6136,
+      "i_ripple_pp_a": 0.2606,
+      "i_peak_a": 4.7439,
+      "i_rms_a": 4.6142,
+      "min_isat_recommended_a": 5.93,
+      "min_idc_recommended_a": 5.306
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 16.333,
+      "ripple_cap_mvpp": 1.66,
+      "ripple_esr_mvpp": 71.159,
+      "ripple_total_mvpp": 72.819
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.0752
+    },
+    "findings": [
+      "Inductor I_sat (2.50 A) lacks 20% margin above I_peak (4.74 A).",
+      "Inductor I_dc (2.20 A) lacks 10% margin above I_rms (4.61 A).",
+      "Low RHPZ frequency (22.02 kHz); keep loop crossover <= 4.40 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 4.7000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2167u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.0000\nRload out 0 2.5000\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "boost_4u7_1p5A_vin3v3_upgradedL": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.2918,
+      "d_nom": 0.3761,
+      "d_max": 0.4435
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 243.14,
+      "t_off_ns": 590.2,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9956,
+      "vout_max_timer_v": 37.625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 369.61,
+      "t_off_ns": 463.73,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.1394,
+      "vout_max_timer_v": 29.5625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 35.652,
+      "max_recommended_crossover_khz": 7.13
+    },
+    "inductor": {
+      "used_uh": 4.7,
+      "recommended_uh": 1.297,
+      "i_l_avg_max_a": 3.1344,
+      "i_ripple_pp_a": 0.2595,
+      "i_peak_a": 3.2641,
+      "i_rms_a": 3.1353,
+      "min_isat_recommended_a": 4.08,
+      "min_idc_recommended_a": 3.606
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 11.088,
+      "ripple_cap_mvpp": 1.127,
+      "ripple_esr_mvpp": 48.962,
+      "ripple_total_mvpp": 50.089
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.0749
+    },
+    "findings": [
+      "Low RHPZ frequency (35.65 kHz); keep loop crossover <= 7.13 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 4.7000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2288u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.1000\nRload out 0 3.4000\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "boost_4u7_2p0A_vin3v3_upgradedL": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.3,
+      "d_nom": 0.3833,
+      "d_max": 0.45
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 250.0,
+      "t_off_ns": 583.33,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9491,
+      "vout_max_timer_v": 37.1875,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 375.0,
+      "t_off_ns": 458.33,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.1029,
+      "vout_max_timer_v": 29.2188,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 26.121,
+      "max_recommended_crossover_khz": 5.224
+    },
+    "inductor": {
+      "used_uh": 4.7,
+      "recommended_uh": 0.964,
+      "i_l_avg_max_a": 4.2781,
+      "i_ripple_pp_a": 0.2633,
+      "i_peak_a": 4.4097,
+      "i_rms_a": 4.2788,
+      "min_isat_recommended_a": 5.512,
+      "min_idc_recommended_a": 4.921
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 15.0,
+      "ripple_cap_mvpp": 1.524,
+      "ripple_esr_mvpp": 66.146,
+      "ripple_total_mvpp": 67.67
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.076
+    },
+    "findings": [
+      "Inductor I_dc (4.50 A) lacks 10% margin above I_rms (4.28 A).",
+      "Low RHPZ frequency (26.12 kHz); keep loop crossover <= 5.22 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 4.7000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2288u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.1000\nRload out 0 2.5500\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "boost_bom_10uH_1p5A_5v1": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.2918,
+      "d_nom": 0.3761,
+      "d_max": 0.4941
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 243.14,
+      "t_off_ns": 590.2,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9956,
+      "vout_max_timer_v": 37.625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 411.76,
+      "t_off_ns": 421.57,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 2.854,
+      "vout_max_timer_v": 26.875,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 13.848,
+      "max_recommended_crossover_khz": 2.77
+    },
+    "inductor": {
+      "used_uh": 10.0,
+      "recommended_uh": 1.194,
+      "i_l_avg_max_a": 3.4478,
+      "i_ripple_pp_a": 0.1235,
+      "i_peak_a": 3.5096,
+      "i_rms_a": 3.448,
+      "min_isat_recommended_a": 4.387,
+      "min_idc_recommended_a": 3.965
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 12.353,
+      "ripple_cap_mvpp": 1.255,
+      "ripple_esr_mvpp": 52.644,
+      "ripple_total_mvpp": 53.899
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.0357
+    },
+    "findings": [
+      "Inductor I_sat (2.45 A) lacks 20% margin above I_peak (3.51 A).",
+      "Inductor I_dc (2.45 A) lacks 10% margin above I_rms (3.45 A).",
+      "Low RHPZ frequency (13.85 kHz); keep loop crossover <= 2.77 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 10.0000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2288u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.1000\nRload out 0 3.4000\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "boost_bom_10uH_2p0A_5v1": {
+    "ok": true,
+    "topology": "boost",
+    "passed": false,
+    "duty_cycle": {
+      "d_min": 0.3,
+      "d_nom": 0.3833,
+      "d_max": 0.5
+    },
+    "timer_window_at_vin_max": {
+      "period_ns": 833.33,
+      "t_on_ns": 250.0,
+      "t_off_ns": 583.33,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 3.9491,
+      "vout_max_timer_v": 37.1875,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "timer_window_at_vin_min": {
+      "period_ns": 833.33,
+      "t_on_ns": 416.67,
+      "t_off_ns": 416.67,
+      "t_on_min_ns": 80.0,
+      "t_off_min_ns": 80.0,
+      "vout_min_timer_v": 2.8208,
+      "vout_max_timer_v": 26.5625,
+      "passes_timer_window": true,
+      "issues": []
+    },
+    "rhpz": {
+      "f_rhpz_khz": 10.146,
+      "max_recommended_crossover_khz": 2.029
+    },
+    "inductor": {
+      "used_uh": 10.0,
+      "recommended_uh": 0.885,
+      "i_l_avg_max_a": 4.7059,
+      "i_ripple_pp_a": 0.125,
+      "i_peak_a": 4.7684,
+      "i_rms_a": 4.706,
+      "min_isat_recommended_a": 5.96,
+      "min_idc_recommended_a": 5.412
+    },
+    "output_capacitor": {
+      "used_uf": 492.0,
+      "min_recommended_uf": 16.667,
+      "ripple_cap_mvpp": 1.694,
+      "ripple_esr_mvpp": 71.526,
+      "ripple_total_mvpp": 73.22
+    },
+    "input_capacitor": {
+      "i_cin_rms_a": 0.0361
+    },
+    "findings": [
+      "Inductor I_sat (2.45 A) lacks 20% margin above I_peak (4.77 A).",
+      "Inductor I_dc (2.45 A) lacks 10% margin above I_rms (4.71 A).",
+      "Low RHPZ frequency (10.15 kHz); keep loop crossover <= 2.03 kHz or reduce L."
+    ],
+    "ngspice_netlist": "* GemCAD Boost Converter Switched Transient Verification\nVin in 0 DC 3.7000\nL1 in sw 10.0000u\nVgate gate 0 PULSE(0 5 0 10n 10n 0.2288u 0.8333u)\nSsw sw 0 gate 0 SWMOD\n.model SWMOD SW(Ron=0.05 Roff=1Meg Vt=2.5)\nDout sw out DMOD\n.model DMOD D(Vfwd=0.3 Ron=0.05)\nResr out c_n 0.015\nCout c_n 0 492.0000u IC=5.1000\nRload out 0 2.5500\n.tran 0.0417u 200.00u UIC\n.meas tran vout_avg AVG v(out) FROM=150.00u TO=200.00u\n.meas tran vout_pp PP v(out) FROM=150.00u TO=200.00u\n.end\n"
+  },
+  "bat_adc_div_3.0V": {
+    "ok": true,
+    "v_out_nom_v": 1.475,
+    "v_out_min_v": 1.46,
+    "v_out_max_v": 1.49,
+    "worst_case_error_pct": 1.0169,
+    "thevenin_r_ohm": 50000.0,
+    "quiescent_current_ua": 15.0,
+    "load_drop_mv": 25.0,
+    "ngspice_netlist": "* GemCAD Resistor Divider DC Operating Point\nVin in 0 DC 3\nRtop in out 100000\nRbot out 0 100000\n.op\n.control\nop\nprint v(out)\n.endc\n.end\n"
+  },
+  "bat_adc_div_3.3V": {
+    "ok": true,
+    "v_out_nom_v": 1.625,
+    "v_out_min_v": 1.6085,
+    "v_out_max_v": 1.6415,
+    "worst_case_error_pct": 1.0154,
+    "thevenin_r_ohm": 50000.0,
+    "quiescent_current_ua": 16.5,
+    "load_drop_mv": 25.0,
+    "ngspice_netlist": "* GemCAD Resistor Divider DC Operating Point\nVin in 0 DC 3.3\nRtop in out 100000\nRbot out 0 100000\n.op\n.control\nop\nprint v(out)\n.endc\n.end\n"
+  },
+  "bat_adc_div_3.7V": {
+    "ok": true,
+    "v_out_nom_v": 1.825,
+    "v_out_min_v": 1.8065,
+    "v_out_max_v": 1.8435,
+    "worst_case_error_pct": 1.0137,
+    "thevenin_r_ohm": 50000.0,
+    "quiescent_current_ua": 18.5,
+    "load_drop_mv": 25.0,
+    "ngspice_netlist": "* GemCAD Resistor Divider DC Operating Point\nVin in 0 DC 3.7\nRtop in out 100000\nRbot out 0 100000\n.op\n.control\nop\nprint v(out)\n.endc\n.end\n"
+  },
+  "bat_adc_div_4.2V": {
+    "ok": true,
+    "v_out_nom_v": 2.075,
+    "v_out_min_v": 2.054,
+    "v_out_max_v": 2.096,
+    "worst_case_error_pct": 1.012,
+    "thevenin_r_ohm": 50000.0,
+    "quiescent_current_ua": 21.0,
+    "load_drop_mv": 25.0,
+    "ngspice_netlist": "* GemCAD Resistor Divider DC Operating Point\nVin in 0 DC 4.2\nRtop in out 100000\nRbot out 0 100000\n.op\n.control\nop\nprint v(out)\n.endc\n.end\n"
+  },
+  "mt3608_fb_div_5v1": {
+    "ok": true,
+    "v_out_nom_v": 0.599559,
+    "v_out_min_v": 0.589051,
+    "v_out_max_v": 0.610229,
+    "worst_case_error_pct": 1.7796,
+    "thevenin_r_ohm": 8823.529,
+    "quiescent_current_ua": 60.0,
+    "load_drop_mv": 0.4412,
+    "ngspice_netlist": "* GemCAD Resistor Divider DC Operating Point\nVin in 0 DC 5.1\nRtop in out 75000\nRbot out 0 10000\n.op\n.control\nop\nprint v(out)\n.endc\n.end\n"
+  },
+  "me6211_ldo_3v3": {
+    "ok": true,
+    "topology": "ldo",
+    "passed": false,
+    "dropout": {
+      "headroom_v": 0.0,
+      "v_dropout_v": 0.2,
+      "margin_v": -0.2,
+      "passes": false
+    },
+    "thermal": {
+      "p_diss_w": 0.2252,
+      "t_ambient_c": 25.0,
+      "r_theta_ja_c_per_w": 220.0,
+      "t_j_c": 74.54,
+      "t_j_max_c": 125.0,
+      "thermal_margin_c": 50.46,
+      "passes": true
+    },
+    "stability": {
+      "c_out_uf": 10.1,
+      "c_out_min_uf": 1.0,
+      "c_out_esr_ohm": 0.02,
+      "esr_window_ohm": [
+        0.005,
+        2.0
+      ]
+    },
+    "psrr_3band": {
+      "1kHz": {
+        "psrr_db": 50.0,
+        "vin_ripple_mvpp": 80.0,
+        "vout_ripple_mvpp": 0.253,
+        "passes": true
+      },
+      "100kHz": {
+        "psrr_db": 35.0,
+        "vin_ripple_mvpp": 80.0,
+        "vout_ripple_mvpp": 1.4226,
+        "passes": true
+      },
+      "1MHz": {
+        "psrr_db": 20.0,
+        "vin_ripple_mvpp": 80.0,
+        "vout_ripple_mvpp": 8.0,
+        "passes": true
+      }
+    },
+    "findings": [
+      "Dropout failure: V_in_min - V_out (0.000 V) < V_dropout (0.200 V)."
+    ],
+    "ngspice_netlist": "* GemCAD LDO 3-Band AC PSRR Verification (1kHz / 100kHz / 1MHz)\nVin in 0 DC 3.7000 AC 1\nEpass out_int 0 VALUE = '{ 3.3000 + 3.162278e-03*v(in) }'\nRpsrr in psrr_n 1k\nCpsrr in psrr_n 2.830220e-08\nRpsrr_g psrr_n 0 1k\nRser out_int out 0.05\nResr out c_node 0.02\nCout c_node 0 10.1u\nRload out 0 13.2000\n.ac dec 30 100 10Meg\n.meas ac psrr_1khz FIND vdb(out) AT=1k\n.meas ac psrr_100khz FIND vdb(out) AT=100k\n.meas ac psrr_1mhz FIND vdb(out) AT=1Meg\n.end\n"
+  },
+  "i2c_pullup_4k7_400khz": {
+    "ok": true,
+    "speed_mode": "fast_400khz",
+    "passed": true,
+    "t_rise_ns": 199.115,
+    "t_rise_limit_ns": 300.0,
+    "r_pullup_min_ohm": 966.67,
+    "r_pullup_max_ohm": 7081.34,
+    "sink_current_ma": 0.617,
+    "findings": [],
+    "ngspice_netlist": "* GemCAD I2C Open-Drain Pull-Up Rise Time Verification\nVdd vdd 0 DC 3.3\nRp vdd sda 4700\nCbus sda 0 50p\nVctrl ctrl 0 PULSE(5 0 20n 2n 2n 10u 20u)\nSdrv sda 0 ctrl 0 SWMOD\n.model SWMOD SW(Ron=10 Roff=10Meg Vt=2.5)\n.tran 1n 1410.0n\n.meas tran t_rise_s TRIG v(sda) VAL=0.9900 RISE=1 TARG v(sda) VAL=2.3100 RISE=1\n.end\n"
+  },
+  "ec11_rc_filter": {
+    "ok": true,
+    "filter_type": "rc",
+    "f_cutoff_hz": 159.314,
+    "q_factor": 0.5,
+    "peaking_db": 0.0,
+    "dc_droop_mv": 0.0,
+    "underdamped_warning": "",
+    "ngspice_netlist": "* GemCAD Power Rail Filter AC Sweep\nVin in 0 DC 0 AC 1\nRser in n1 10000\nVshort n1 out DC 0\nResr out cap_n 0.05\nCfilt cap_n 0 0.1u\nRload out 0 1e+07\n.ac dec 40 10 100Meg\n.meas ac peak_db MAX vdb(out)\n.meas ac f_3db WHEN vdb(out)=-3 FALL=1\n.end\n"
+  },
+  "mt3608_component_loss_audit": {
+    "4u7_nom3v7_1p5A_5v0": {
+      "Vin_V": 3.7,
+      "Vout_V": 5.0,
+      "Iout_A": 1.5,
+      "L_uH": 4.7,
+      "D_exact": 0.3555,
+      "IL_avg_A": 2.327,
+      "dIL_pp_A": 0.212,
+      "IL_peak_A": 2.433,
+      "IL_rms_A": 2.328,
+      "f_RHPZ_kHz": 46.89,
+      "P_out_W": 7.5,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.244,
+      "P_MT3608_cond_W": 0.193,
+      "P_MT3608_sw_W": 0.091,
+      "P_loss_total_W": 1.211,
+      "Efficiency_pct": 86.1,
+      "V_ripple_cap_mV": 0.93,
+      "V_ripple_esr_parallel_mV": 22.81,
+      "V_ripple_total_mV": 23.74,
+      "V_ripple_if_no_22uF_MLCC_mV": 365.93,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": false,
+      "recommended_Isat_min_A": 3.04
+    },
+    "4u7_min3v0_1p5A_5v0": {
+      "Vin_V": 3.0,
+      "Vout_V": 5.0,
+      "Iout_A": 1.5,
+      "L_uH": 4.7,
+      "D_exact": 0.5022,
+      "IL_avg_A": 3.013,
+      "dIL_pp_A": 0.228,
+      "IL_peak_A": 3.127,
+      "IL_rms_A": 3.014,
+      "f_RHPZ_kHz": 27.97,
+      "P_out_W": 7.5,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.409,
+      "P_MT3608_cond_W": 0.456,
+      "P_MT3608_sw_W": 0.118,
+      "P_loss_total_W": 1.665,
+      "Efficiency_pct": 81.84,
+      "V_ripple_cap_mV": 1.31,
+      "V_ripple_esr_parallel_mV": 29.32,
+      "V_ripple_total_mV": 30.63,
+      "V_ripple_if_no_22uF_MLCC_mV": 470.4,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 3.91
+    },
+    "4u7_min3v0_2p0A_5v0": {
+      "Vin_V": 3.0,
+      "Vout_V": 5.0,
+      "Iout_A": 2.0,
+      "L_uH": 4.7,
+      "D_exact": 0.5248,
+      "IL_avg_A": 4.209,
+      "dIL_pp_A": 0.222,
+      "IL_peak_A": 4.32,
+      "IL_rms_A": 4.209,
+      "f_RHPZ_kHz": 19.12,
+      "P_out_W": 10.0,
+      "P_SS34_W": 0.9,
+      "P_L_DCR_W": 0.797,
+      "P_MT3608_cond_W": 0.93,
+      "P_MT3608_sw_W": 0.165,
+      "P_loss_total_W": 2.799,
+      "Efficiency_pct": 78.13,
+      "V_ripple_cap_mV": 1.82,
+      "V_ripple_esr_parallel_mV": 40.5,
+      "V_ripple_total_mV": 42.32,
+      "V_ripple_if_no_22uF_MLCC_mV": 649.84,
+      "exceeds_MT3608_4A_limit": true,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 5.4
+    },
+    "4u7_max4v2_1p5A_5v0": {
+      "Vin_V": 4.2,
+      "Vout_V": 5.0,
+      "Iout_A": 1.5,
+      "L_uH": 4.7,
+      "D_exact": 0.2554,
+      "IL_avg_A": 2.015,
+      "dIL_pp_A": 0.177,
+      "IL_peak_A": 2.103,
+      "IL_rms_A": 2.015,
+      "f_RHPZ_kHz": 62.58,
+      "P_out_W": 7.5,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.183,
+      "P_MT3608_cond_W": 0.104,
+      "P_MT3608_sw_W": 0.079,
+      "P_loss_total_W": 1.05,
+      "Efficiency_pct": 87.72,
+      "V_ripple_cap_mV": 0.67,
+      "V_ripple_esr_parallel_mV": 19.72,
+      "V_ripple_total_mV": 20.38,
+      "V_ripple_if_no_22uF_MLCC_mV": 316.13,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": false,
+      "recommended_Isat_min_A": 2.63
+    },
+    "4u7_cut3v3_1p5A_5v1": {
+      "Vin_V": 3.3,
+      "Vout_V": 5.1,
+      "Iout_A": 1.5,
+      "L_uH": 4.7,
+      "D_exact": 0.4496,
+      "IL_avg_A": 2.725,
+      "dIL_pp_A": 0.232,
+      "IL_peak_A": 2.841,
+      "IL_rms_A": 2.726,
+      "f_RHPZ_kHz": 34.88,
+      "P_out_W": 7.65,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.334,
+      "P_MT3608_cond_W": 0.334,
+      "P_MT3608_sw_W": 0.109,
+      "P_loss_total_W": 1.46,
+      "Efficiency_pct": 83.98,
+      "V_ripple_cap_mV": 1.17,
+      "V_ripple_esr_parallel_mV": 26.63,
+      "V_ripple_total_mV": 27.8,
+      "V_ripple_if_no_22uF_MLCC_mV": 427.31,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 3.55
+    },
+    "4u7_cut3v3_2p0A_5v1": {
+      "Vin_V": 3.3,
+      "Vout_V": 5.1,
+      "Iout_A": 2.0,
+      "L_uH": 4.7,
+      "D_exact": 0.4675,
+      "IL_avg_A": 3.756,
+      "dIL_pp_A": 0.228,
+      "IL_peak_A": 3.87,
+      "IL_rms_A": 3.756,
+      "f_RHPZ_kHz": 24.49,
+      "P_out_W": 10.2,
+      "P_SS34_W": 0.9,
+      "P_L_DCR_W": 0.635,
+      "P_MT3608_cond_W": 0.66,
+      "P_MT3608_sw_W": 0.15,
+      "P_loss_total_W": 2.352,
+      "Efficiency_pct": 81.26,
+      "V_ripple_cap_mV": 1.62,
+      "V_ripple_esr_parallel_mV": 36.28,
+      "V_ripple_total_mV": 37.9,
+      "V_ripple_if_no_22uF_MLCC_mV": 582.13,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 4.84
+    },
+    "bom10u_nom3v7_1p5A_5v1": {
+      "Vin_V": 3.7,
+      "Vout_V": 5.1,
+      "Iout_A": 1.5,
+      "L_uH": 10.0,
+      "D_exact": 0.3805,
+      "IL_avg_A": 2.421,
+      "dIL_pp_A": 0.104,
+      "IL_peak_A": 2.473,
+      "IL_rms_A": 2.421,
+      "f_RHPZ_kHz": 20.77,
+      "P_out_W": 7.65,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.41,
+      "P_MT3608_cond_W": 0.223,
+      "P_MT3608_sw_W": 0.097,
+      "P_loss_total_W": 1.413,
+      "Efficiency_pct": 84.41,
+      "V_ripple_cap_mV": 0.99,
+      "V_ripple_esr_parallel_mV": 23.19,
+      "V_ripple_total_mV": 24.18,
+      "V_ripple_if_no_22uF_MLCC_mV": 371.99,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 3.09
+    },
+    "bom10u_min3v0_1p5A_5v1": {
+      "Vin_V": 3.0,
+      "Vout_V": 5.1,
+      "Iout_A": 1.5,
+      "L_uH": 10.0,
+      "D_exact": 0.5302,
+      "IL_avg_A": 3.193,
+      "dIL_pp_A": 0.109,
+      "IL_peak_A": 3.247,
+      "IL_rms_A": 3.193,
+      "f_RHPZ_kHz": 11.94,
+      "P_out_W": 7.65,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.714,
+      "P_MT3608_cond_W": 0.541,
+      "P_MT3608_sw_W": 0.128,
+      "P_loss_total_W": 2.064,
+      "Efficiency_pct": 78.76,
+      "V_ripple_cap_mV": 1.38,
+      "V_ripple_esr_parallel_mV": 30.44,
+      "V_ripple_total_mV": 31.82,
+      "V_ripple_if_no_22uF_MLCC_mV": 488.49,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 4.06
+    },
+    "bom10u_min3v0_2p0A_5v1": {
+      "Vin_V": 3.0,
+      "Vout_V": 5.1,
+      "Iout_A": 2.0,
+      "L_uH": 10.0,
+      "D_exact": 0.5638,
+      "IL_avg_A": 4.585,
+      "dIL_pp_A": 0.104,
+      "IL_peak_A": 4.637,
+      "IL_rms_A": 4.585,
+      "f_RHPZ_kHz": 7.72,
+      "P_out_W": 10.2,
+      "P_SS34_W": 0.9,
+      "P_L_DCR_W": 1.472,
+      "P_MT3608_cond_W": 1.185,
+      "P_MT3608_sw_W": 0.183,
+      "P_loss_total_W": 3.747,
+      "Efficiency_pct": 73.13,
+      "V_ripple_cap_mV": 1.96,
+      "V_ripple_esr_parallel_mV": 43.47,
+      "V_ripple_total_mV": 45.43,
+      "V_ripple_if_no_22uF_MLCC_mV": 697.55,
+      "exceeds_MT3608_4A_limit": true,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 5.8
+    },
+    "bom10u_cut3v3_1p5A_5v1": {
+      "Vin_V": 3.3,
+      "Vout_V": 5.1,
+      "Iout_A": 1.5,
+      "L_uH": 10.0,
+      "D_exact": 0.4641,
+      "IL_avg_A": 2.799,
+      "dIL_pp_A": 0.109,
+      "IL_peak_A": 2.854,
+      "IL_rms_A": 2.799,
+      "f_RHPZ_kHz": 15.54,
+      "P_out_W": 7.65,
+      "P_SS34_W": 0.675,
+      "P_L_DCR_W": 0.549,
+      "P_MT3608_cond_W": 0.364,
+      "P_MT3608_sw_W": 0.112,
+      "P_loss_total_W": 1.706,
+      "Efficiency_pct": 81.76,
+      "V_ripple_cap_mV": 1.21,
+      "V_ripple_esr_parallel_mV": 26.75,
+      "V_ripple_total_mV": 27.96,
+      "V_ripple_if_no_22uF_MLCC_mV": 429.27,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 3.57
+    },
+    "bom10u_nom3v7_2p0A_5v1": {
+      "Vin_V": 3.7,
+      "Vout_V": 5.1,
+      "Iout_A": 2.0,
+      "L_uH": 10.0,
+      "D_exact": 0.3993,
+      "IL_avg_A": 3.329,
+      "dIL_pp_A": 0.104,
+      "IL_peak_A": 3.381,
+      "IL_rms_A": 3.329,
+      "f_RHPZ_kHz": 14.65,
+      "P_out_W": 10.2,
+      "P_SS34_W": 0.9,
+      "P_L_DCR_W": 0.776,
+      "P_MT3608_cond_W": 0.443,
+      "P_MT3608_sw_W": 0.133,
+      "P_loss_total_W": 2.26,
+      "Efficiency_pct": 81.86,
+      "V_ripple_cap_mV": 1.39,
+      "V_ripple_esr_parallel_mV": 31.7,
+      "V_ripple_total_mV": 33.09,
+      "V_ripple_if_no_22uF_MLCC_mV": 508.6,
+      "exceeds_MT3608_4A_limit": false,
+      "exceeds_C508592_2p45A": true,
+      "recommended_Isat_min_A": 4.23
+    }
+  }
+}

@@ -1,0 +1,72 @@
+* ==============================================================================
+* SmartWaterPump V2.2 - Simulation 1B: Real V2.2 BOM L1=10uH Low-Battery Corner
+* Solver: Ngspice 44.2 (Real Transient SPICE with Real NMOS Switch & SS34 Diode)
+* Operating Point: Vin=3.0V (low battery), Vout=5.10V, Iout=1.5A, L1=10uH (C508592)
+* Purpose: Quantify exact IL_peak vs C508592 (2.45A) saturation limit
+* ==============================================================================
+
+.param VIN_BAT = 3.0
+.param L_VAL   = 10.0u
+.param L_DCR   = 0.070
+.param R_LOAD  = 3.40
+.param C8_ESR  = 0.070
+
+Vbat vbat_int 0 DC {VIN_BAT}
+Rbat vbat_int vbat_sw 0.060
+Rc6  vbat_sw c6_n 0.010
+C6   c6_n 0 14u IC={VIN_BAT}
+
+R_l1 vbat_sw l1_mid {L_DCR}
+L1   l1_mid boost_sw {L_VAL} IC=3.55
+
+R6   vout_5v boost_fb 75k
+R7   boost_fb 0 10k
+Vref vref_n 0 DC 0.600
+
+Gerr 0 comp value={1.0m * (V(vref_n) - V(boost_fb))}
+Rcomp comp comp_c 12k
+Ccomp comp_c 0 10n IC=0.55
+Ccomp_hf comp 0 100p IC=0.55
+Dcl_hi comp vclamp_hi DCLAMP
+Vcl_hi vclamp_hi 0 DC 0.82
+Dcl_lo vclamp_lo comp DCLAMP
+Vcl_lo vclamp_lo 0 DC 0.05
+.model DCLAMP D(IS=1u N=0.1 RS=1)
+
+Vsaw saw 0 PULSE(0 1 0 813.333n 20n 1n 833.333n)
+Bpwm sw_raw 0 V = 5.0 / (1.0 + exp(-50.0 * (V(comp) - V(saw))))
+Rdrv sw_raw sw_gate 35
+M_mt3608 boost_sw sw_gate 0 0 NMOS_MT3608
+.model NMOS_MT3608 NMOS(LEVEL=1 VTO=1.0 KP=10.0 LAMBDA=0.01 RD=0.060 RS=0.015
++ CGSO=180p CGDO=35p CBD=120p CBS=120p)
+
+D1 boost_sw vout_5v D_SS34
+.model D_SS34 D(IS=15u N=1.08 RS=0.045 CJO=150p VJ=0.4 M=0.33 BV=40 IBV=1m)
+
+Rc7 vout_5v c7_n 0.010
+C7  c7_n 0 10u IC=5.10
+Rc8 vout_5v c8_n {C8_ESR}
+C8  c8_n 0 470u IC=5.10
+
+Rload vout_5v 0 {R_LOAD}
+
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 method=gear
+.tran 10n 400u 0 10n UIC
+
+.meas tran vout_avg  AVG v(vout_5v) FROM=350u TO=400u
+.meas tran vout_pp   PP  v(vout_5v) FROM=350u TO=400u
+.meas tran il_avg    AVG i(L1)      FROM=350u TO=400u
+.meas tran il_peak   MAX i(L1)      FROM=350u TO=400u
+.meas tran il_pp     PP  i(L1)      FROM=350u TO=400u
+.meas tran il_rms    RMS i(L1)      FROM=350u TO=400u
+.meas tran vin_avg   AVG v(vbat_sw) FROM=350u TO=400u
+.meas tran p_out_avg AVG par('v(vout_5v)*v(vout_5v)/3.40') FROM=350u TO=400u
+.meas tran p_in_avg  AVG par('-v(vbat_sw)*i(Vbat)') FROM=350u TO=400u
+
+.control
+set filetype=ascii
+run
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/01b_mt3608_boost_bom10u_min3v0.csv v(vout_5v) i(L1) v(boost_sw) v(vbat_sw)
+quit
+.endc
+.end

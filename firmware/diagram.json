@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "author": "SmartWaterPump V2.2 Firmware Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": 60,
+      "left": 210,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -105,
+      "left": 185,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "ec1",
+      "top": 70,
+      "left": 430,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "bat_pot",
+      "top": 55,
+      "left": -45,
+      "attrs": {
+        "value": "580",
+        "label": "VBAT 1:1 (64%=4.2V 50%=3.3V)"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pump",
+      "top": 210,
+      "left": -10,
+      "attrs": {
+        "color": "blue",
+        "label": "PUMP (GPIO3)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pump",
+      "top": 255,
+      "left": 55,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_night",
+      "top": 150,
+      "left": -10,
+      "attrs": {
+        "color": "yellow",
+        "label": "NIGHT LED (GPIO1)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_night",
+      "top": 195,
+      "left": 55,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 225,
+      "left": 430,
+      "attrs": {
+        "volume": "0.35"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+
+    [ "oled1:GND", "esp:GND.1", "black", [ "v20", "h-40" ] ],
+    [ "oled1:VCC", "esp:3V3.1", "red", [ "v15", "h-55" ] ],
+    [ "oled1:SDA", "esp:4", "blue", [ "v30", "h-25" ] ],
+    [ "oled1:SCL", "esp:10", "green", [ "v35", "h45" ] ],
+
+    [ "ec1:GND", "esp:GND.2", "black", [ "h-20", "v40" ] ],
+    [ "ec1:VCC", "esp:3V3.2", "red", [ "h-30", "v-30" ] ],
+    [ "ec1:SW", "esp:5", "purple", [ "h-45", "v0" ] ],
+    [ "ec1:CLK", "esp:6", "orange", [ "h-55", "v10" ] ],
+    [ "ec1:DT", "esp:7", "cyan", [ "h-65", "v20" ] ],
+
+    [ "bat_pot:GND", "esp:GND.1", "black", [ "v25", "h110" ] ],
+    [ "bat_pot:VCC", "esp:3V3.1", "red", [ "v-20", "h120" ] ],
+    [ "bat_pot:SIG", "esp:0", "gold", [ "v10", "h100" ] ],
+
+    [ "esp:3", "r_pump:2", "blue", [ "h-45", "v45" ] ],
+    [ "r_pump:1", "led_pump:A", "blue", [ "h-15", "v-5" ] ],
+    [ "led_pump:C", "esp:GND.1", "black", [ "v20", "h145" ] ],
+
+    [ "esp:1", "r_night:2", "yellow", [ "h-55", "v15" ] ],
+    [ "r_night:1", "led_night:A", "yellow", [ "h-15", "v-5" ] ],
+    [ "led_night:C", "esp:GND.1", "black", [ "v15", "h145" ] ],
+
+    [ "esp:RX", "bz1:2", "magenta", [ "h55", "v55" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "h-35", "v-25" ] ]
+  ],
+  "dependencies": {}
+}

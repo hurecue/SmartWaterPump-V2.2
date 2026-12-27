@@ -1,0 +1,23 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ==============================================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+
+No. of Data Rows : 10365
+
+  Measurements for Transient Analysis
+
+v_press_bounce_peak_rc=  8.555328e-01 at=  2.505000e-03
+v_press_bounce_peak_raw=  3.302830e+00 at=  2.205721e-03
+v_rel_bounce_peak_rc=  8.798548e-01 at=  1.030500e-02
+t_clean_rise_vih    =   1.31914e-02
+i_contact_peak      =  3.299590e+00 at=  1.995000e-03
+
+ngspice-44.2 done

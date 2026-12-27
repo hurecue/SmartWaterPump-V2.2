@@ -1,0 +1,100 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ==============================================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+mcu_en                                       0
+gpio_drv                                     0
+pump_ctrl                            0.0009999
+inr_ctrl                                     0
+xbst_a.err_raw                     0.000397518
+xbst_a.e_err_int1                  0.000397518
+rail_a                                  5.0996
+xbst_a.err_flt                     0.000397518
+c7_a                                    5.0996
+c8_a                                    5.0996
+pump_mid_a                              5.0996
+inr_a                                   5.0996
+drain_a                                 5.0996
+gate_a                               0.0009999
+mos_d_a                                 5.0996
+xbst_b.err_raw                     0.000397518
+xbst_b.e_err_int1                  0.000397518
+rail_b                                  5.0996
+xbst_b.err_flt                     0.000397518
+c7_b                                    5.0996
+pump_mid_b                              5.0996
+inr_b                                   5.0996
+drain_b                                 5.0996
+gate_b                               0.0009999
+xbst_c.err_raw                     0.000397518
+xbst_c.e_err_int1                  0.000397518
+rail_c                                  5.0996
+xbst_c.err_flt                     0.000397518
+c7_c                                    5.0996
+c8_c                                    5.0996
+pump_mid_c                              5.0996
+inr_c                                   5.0996
+drain_c                                 5.0996
+gate_c                               0.0009999
+xbst_d.err_raw                     0.000397518
+xbst_d.e_err_int1                  0.000397518
+rail_d                                  5.0996
+xbst_d.err_flt                     0.000397518
+c7_d                                    5.0996
+c8_d                                    5.0996
+pump_mid_d                              5.0996
+inr_d                                   5.0996
+drain_d                                 5.0996
+gate_d                               0.0009999
+b.xbst_d.be_err#branch                       0
+b.xbst_c.be_err#branch                       0
+b.xbst_b.be_err#branch                       0
+b.xbst_a.be_err#branch                       0
+l_pump_d#branch                    6.05491e-12
+l_pump_c#branch                    5.99528e-12
+l_pump_b#branch                    6.05517e-12
+l_pump_a#branch                     6.0183e-12
+e.xbst_d.e_err#branch                        0
+e.xbst_c.e_err#branch                        0
+e.xbst_b.e_err#branch                        0
+e.xbst_a.e_err#branch                        0
+v_id_a#branch                      6.05382e-12
+v_inrush#branch                              0
+v_gpio_drv#branch                    9.999e-12
+v_mcu_en#branch                              0
+
+
+No. of Data Rows : 12735
+
+  Measurements for Transient Analysis
+
+vgs_hiz_max         =  9.999000e-04 at=  2.865600e-04
+ipump_hiz_max       =  6.123017e-12 at=  2.810560e-03
+imos_hiz_max        =  6.195933e-12 at=  1.280560e-03
+rail_a_min          =  4.877412e+00 at=  3.363000e-03
+rail_d_min          =  4.869521e+00 at=  3.403000e-03
+rail_b_min          =  4.388184e+00 at=  3.209000e-03
+ipump_peak_on       =  1.688167e+00 at=  5.548750e-03
+ipump_on_ss         =  1.507201e+00 from=  1.100000e-02 to=  1.490100e-02
+vds_on_ss           =  5.285432e-02 from=  1.100000e-02 to=  1.490100e-02
+rail_a_ss           =  5.025746e+00 from=  1.100000e-02 to=  1.490100e-02
+vds_off_with_ss34   =  5.645573e+00 at=  1.500818e-02
+vds_off_bom_esr     =  5.584542e+00 at=  1.505618e-02
+vds_off_no_ss34     =  2.831372e+02 at=  1.503018e-02
+id2_peak            =  1.506963e+00 at=  1.500020e-02
+rail_a_overshoot    =  5.256772e+00 at=  1.500818e-02
+rail_d_overshoot    =  5.200622e+00 at=  1.506316e-02
+rail_b_overshoot    =  6.566167e+00 at=  1.503618e-02
+
+ngspice-44.2 done

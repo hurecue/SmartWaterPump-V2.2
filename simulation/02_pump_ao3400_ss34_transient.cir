@@ -1,0 +1,150 @@
+* ==============================================================================
+* SmartWaterPump V2.2 - Simulation 2: 370 Inductive Pump + AO3400 + SS34 + C8
+* Solver: Ngspice 44.2 (Real Transient SPICE)
+* Simultaneous 4-Branch Comparative Verification on Identical Time Base (0..25ms):
+*   Branch A (Spec ESR):     C8=470uF (ESR=150mOhm), D2=SS34, C9=100nF
+*   Branch B (NO C8 BULK):   No C8 (only C7=22uF MLCC), D2=SS34, C9=100nF
+*   Branch C (NO SS34!):     C8=470uF (ESR=150mOhm), NO D2 (C9=100nF only)
+*   Branch D (Real BOM ESR): C8=470uF (ESR=70mOhm C49304896), D2=SS34, C9=100nF
+* Phases:
+*   0..3ms:   MCU Hi-Z boot (GPIO3 high-Z with 100nA stray leakage, R10=10k pull-down)
+*   3..15ms:  Pump ON (GPIO3=3.3V -> R8=100R -> Q1 AO3400A):
+*             3.0..5.5ms locked-rotor inrush (~2.0A peak), 5.5..15ms running (~1.5A steady)
+*   15..25ms: Pump OFF (GPIO3=0V -> inductive flyback clamp verification)
+* Boost Supply Model (Real MT3608 Closed-Loop 5.10V Current-Limited Dynamics):
+*   Unidirectional boost output (cannot sink reverse flyback current, just like D1=SS34!),
+*   regulated 5.10V with finite loop bandwidth (tau_loop=0.6ms) & 1.85A output current limit.
+* ==============================================================================
+
+.model AO3400A NMOS(LEVEL=1 VTO=1.05 KP=32.0 LAMBDA=0.02 RD=0.015 RS=0.006
++ CGSO=600p CGDO=150p CBD=250p CBS=250p IS=1e-12)
+.model D_SS34 D(IS=15u N=1.08 RS=0.045 CJO=250p VJ=0.4 M=0.33 BV=40 IBV=1m)
+
+* Subcircuit: Realistic Closed-Loop MT3608 5.10V Boost Rail (Unidirectional + Finite Loop BW + 1.85A I_limit)
+.subckt MT3608_RAIL out gnd
+* Slow loop error sensing (tau = 0.6ms -> realistic boost RHPZ-limited crossover ~300Hz-1kHz)
+E_err  err_raw gnd value={5.10 - V(out)}
+R_bw   err_raw err_flt 600
+C_bw   err_flt gnd     1u
+* High-DC-gain unidirectional current source clamped to [0, 1.85A], resting cleanly at 5.10V
+B_bst  gnd out I = 1.85 * (0.5 + 0.5 * tanh(80.0 * (V(err_flt) - 0.065)))
+* Light preload bleeder (feedback divider R6+R7 = 85kOhm)
+R_fb   out gnd 85k
+.ends
+
+* MCU GPIO3: Hi-Z 0..3ms (100nA stray leakage), Active 3.3V 3..15ms, 0V 15..25ms
+V_mcu_en   mcu_en   0 PULSE(0 5 3m 100n 100n 25m 50m)
+V_gpio_drv gpio_drv 0 PULSE(0 3.3 3m 200n 200n 12m 50m)
+S_hiz gpio_drv pump_ctrl mcu_en 0 SW_HIZ
+.model SW_HIZ SW(Ron=30 Roff=100Meg Vt=2.5)
+I_stray 0 pump_ctrl DC 100n
+R10 pump_ctrl 0 10k
+
+* Locked-rotor inrush window (3.0ms..5.5ms adds parallel 10 Ohm -> 2.0A startup peak, then 1.5A running)
+V_inrush inr_ctrl 0 PULSE(0 5 3.0m 10u 100u 2.5m 50m)
+.model SW_INR SW(Ron=0.05 Roff=10Meg Vt=2.5 Vh=-0.5)
+
+* ==============================================================================
+* BRANCH A: Protected V2.2 (C8=470uF ESR=150mOhm, D2=SS34, C9=100nF)
+* ==============================================================================
+Xbst_a   rail_a 0 MT3608_RAIL
+Rc7_a    rail_a c7_a 0.010
+C7_a     c7_a   0    10u
+Rc8_a    rail_a c8_a 0.150
+C8_a     c8_a   0    470u
+
+R_pump_a rail_a     pump_mid_a 3.3
+S_inr_a  rail_a     inr_a      inr_ctrl 0 SW_INR
+R_inr_a  inr_a      pump_mid_a 9.5
+L_pump_a pump_mid_a drain_a    3.5m
+D2_a     drain_a    rail_a     D_SS34
+C9_a     rail_a     drain_a    100n
+R8_a     pump_ctrl  gate_a     100
+V_id_a   drain_a    mos_d_a    DC 0
+M1_a     mos_d_a    gate_a     0 0 AO3400A
+
+* ==============================================================================
+* BRANCH B: Without Bulk C8 (only C7=22uF MLCC, D2=SS34, C9=100nF)
+* ==============================================================================
+Xbst_b   rail_b 0 MT3608_RAIL
+Rc7_b    rail_b c7_b 0.010
+C7_b     c7_b   0    10u
+
+R_pump_b rail_b     pump_mid_b 3.3
+S_inr_b  rail_b     inr_b      inr_ctrl 0 SW_INR
+R_inr_b  inr_b      pump_mid_b 9.5
+L_pump_b pump_mid_b drain_b    3.5m
+D2_b     drain_b    rail_b     D_SS34
+C9_b     rail_b     drain_b    100n
+R8_b     pump_ctrl  gate_b     100
+M1_b     drain_b    gate_b     0 0 AO3400A
+
+* ==============================================================================
+* BRANCH C: WITHOUT D2 (SS34) - Flyback Destruction Comparison (C9=100nF only)
+* ==============================================================================
+Xbst_c   rail_c 0 MT3608_RAIL
+Rc7_c    rail_c c7_c 0.010
+C7_c     c7_c   0    10u
+Rc8_c    rail_c c8_c 0.150
+C8_c     c8_c   0    470u
+
+R_pump_c rail_c     pump_mid_c 3.3
+S_inr_c  rail_c     inr_c      inr_ctrl 0 SW_INR
+R_inr_c  inr_c      pump_mid_c 9.5
+L_pump_c pump_mid_c drain_c    3.5m
+C9_c     rail_c     drain_c    100n
+R8_c     pump_ctrl  gate_c     100
+M1_c     drain_c    gate_c     0 0 AO3400A
+
+* ==============================================================================
+* BRANCH D: Real V2.2 BOM Low-ESR C8 (C49304896 ESR=70mOhm, D2=SS34, C9=100nF)
+* ==============================================================================
+Xbst_d   rail_d 0 MT3608_RAIL
+Rc7_d    rail_d c7_d 0.010
+C7_d     c7_d   0    10u
+Rc8_d    rail_d c8_d 0.070
+C8_d     c8_d   0    470u
+
+R_pump_d rail_d     pump_mid_d 3.3
+S_inr_d  rail_d     inr_d      inr_ctrl 0 SW_INR
+R_inr_d  inr_d      pump_mid_d 9.5
+L_pump_d pump_mid_d drain_d    3.5m
+D2_d     drain_d    rail_d     D_SS34
+C9_d     rail_d     drain_d    100n
+R8_d     pump_ctrl  gate_d     100
+M1_d     drain_d    gate_d     0 0 AO3400A
+
+.options reltol=1e-4 abstol=1e-11 vntol=1e-6 method=gear
+* No UIC -> genuine DC operating point at t=0 so Hi-Z boot starts cleanly in steady state!
+.tran 2u 25m 0 2u
+
+* --- Phase 1 (0.1..2.9ms): MCU Hi-Z Boot Safety ---
+.meas tran vgs_hiz_max   MAX v(gate_a)    FROM=0.1m TO=2.9m
+.meas tran ipump_hiz_max MAX i(L_pump_a)  FROM=0.1m TO=2.9m
+.meas tran imos_hiz_max  MAX i(V_id_a)    FROM=0.1m TO=2.9m
+
+* --- Phase 2 (3..15ms): Turn-ON Inrush Surge & C8 Droop Suppression ---
+.meas tran rail_a_min    MIN v(rail_a)    FROM=3.0m TO=14.9m
+.meas tran rail_d_min    MIN v(rail_d)    FROM=3.0m TO=14.9m
+.meas tran rail_b_min    MIN v(rail_b)    FROM=3.0m TO=14.9m
+.meas tran ipump_peak_on MAX i(L_pump_a)  FROM=3.0m TO=8.0m
+.meas tran ipump_on_ss   AVG i(L_pump_a)  FROM=11.0m TO=14.9m
+.meas tran vds_on_ss     AVG v(drain_a)   FROM=11.0m TO=14.9m
+.meas tran rail_a_ss     AVG v(rail_a)    FROM=11.0m TO=14.9m
+
+* --- Phase 3 (15..25ms): Turn-OFF Flyback Clamp (With SS34 vs Without SS34) ---
+.meas tran vds_off_with_ss34 MAX v(drain_a) FROM=15.0m TO=17.0m
+.meas tran vds_off_bom_esr   MAX v(drain_d) FROM=15.0m TO=17.0m
+.meas tran vds_off_no_ss34   MAX v(drain_c) FROM=15.0m TO=17.0m
+.meas tran id2_peak          MAX i(L_pump_a) FROM=15.0m TO=15.1m
+.meas tran rail_a_overshoot  MAX v(rail_a)  FROM=15.0m TO=19.0m
+.meas tran rail_d_overshoot  MAX v(rail_d)  FROM=15.0m TO=19.0m
+.meas tran rail_b_overshoot  MAX v(rail_b)  FROM=15.0m TO=19.0m
+
+.control
+set filetype=ascii
+run
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/02_pump_transient_waveforms.csv v(gate_a) v(rail_a) v(rail_b) v(rail_d) v(drain_a) v(drain_c) i(L_pump_a) i(L_pump_c)
+quit
+.endc
+.end

@@ -1,0 +1,27 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ==============================================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+
+No. of Data Rows : 86837
+
+  Measurements for Transient Analysis
+
+vout_avg            =  5.100567e+00 from=  3.500000e-04 to=  4.000000e-04
+vout_pp             =  5.759516e-02 from=  3.500000e-04 to=  4.000000e-04
+il_avg              =  2.497455e+00 from=  3.500000e-04 to=  4.000000e-04
+il_peak             =  2.610408e+00 at=  3.994901e-04
+il_pp               =  2.269914e-01 from=  3.500000e-04 to=  4.000000e-04
+il_rms              =   2.49830e+00 from=  3.50000e-04 to=  4.00000e-04
+vin_avg             =  3.550156e+00 from=  3.500000e-04 to=  4.000000e-04
+p_out_avg           =  7.651779e+00 from=  3.500000e-04 to=  4.000000e-04
+p_in_avg            =  8.866167e+00 from=  3.500000e-04 to=  4.000000e-04
+
+ngspice-44.2 done

@@ -1,0 +1,110 @@
+* ==============================================================================
+* SmartWaterPump V2.2 - Simulation 3: Q4 (AO3401A) High-Side P-MOS Main Switch
+* Solver: Ngspice 44.2 (Real Transient SPICE)
+* Dual-Corner Verification: VBAT = 3.7V (Nominal) & VBAT = 4.2V (Full Charge)
+* Exact V2.2 Schematic:
+*   Q4 (AO3401A, C15127): S=VBAT, D=VBAT_SW, G=PWR_GATE
+*   R23 = 100kOhm between VBAT and PWR_GATE (default pull-up OFF)
+*   SW1 (K3-1296S-E1): pulls PWR_GATE to GND when ON; open (NC) when OFF
+* Load Profile on VBAT_SW:
+*   0..3ms:   SW1 OFF (Verify zero power & sub-nanoamp static leakage)
+*   3..8ms:   SW1 ON, Standby Load (~50mA MCU+OLED)
+*   8..14ms:  SW1 ON, 2.0A Rated Full Load (Verify Vds & P_Q4 <= 0.20W!)
+*   14..18ms: SW1 ON, 3.0A Boost Peak Input Current Audit (1.5A@5.1V from 3.7V)
+*   18..32ms: SW1 OFF (Verify clean R23 pull-up turn-off & complete discharge)
+* ==============================================================================
+
+.model AO3401A PMOS(LEVEL=1 VTO=-0.90 KP=20.0 LAMBDA=0.02 RD=0.024 RS=0.010
++ CGSO=550p CGDO=140p CBD=220p CBS=220p IS=1e-12)
+.model D_BODY D(IS=1e-10 N=1.1 RS=0.15 BV=30)
+
+V_sw_cmd sw_cmd 0 PULSE(0 5 3m 50u 50u 15m 60m)
+.model SW_MECH SW(Ron=0.05 Roff=1G Vt=2.5 Vh=-0.5)
+
+V_l2a_cmd l2a_cmd 0 PULSE(0 5 8m  50u 50u 6m 60m)
+V_l3a_cmd l3a_cmd 0 PULSE(0 5 14m 50u 50u 4m 60m)
+.model SW_LD SW(Ron=0.01 Roff=10Meg Vt=2.5 Vh=-0.5)
+
+* ==============================================================================
+* CORNER 1: VBAT = 3.7V (Nominal 18650, R_bat=60mOhm, C_sys=32uF ESR=20mOhm)
+* ==============================================================================
+Vbat37    vbat_i37 0 DC 3.70
+Rbat37    vbat_i37 vbat_37 0.060
+R23_37    vbat_37  gate_37 100k
+V_sw37_i  gate_37  sw_n37  DC 0
+S_sw1_37  sw_n37   0       sw_cmd 0 SW_MECH
+
+V_q4_37i  vbat_37  q4s_37  DC 0
+M_q4_37   vbat_sw_37 gate_37 q4s_37 q4s_37 AO3401A
+D_bd_37   vbat_sw_37 q4s_37 D_BODY
+
+Rc_sys37  vbat_sw_37 csys37_n 0.020
+C_sys_37  csys37_n   0        32u IC=0
+R_adc_37  vbat_sw_37 0        200k
+R_stb_37  vbat_sw_37 0        74.0
+S_l2_37   vbat_sw_37 l2_37n   l2a_cmd 0 SW_LD
+R_l2_37   l2_37n     0        1.78
+S_l3_37   vbat_sw_37 l3_37n   l3a_cmd 0 SW_LD
+R_l3_37   l3_37n     0        1.14
+
+* ==============================================================================
+* CORNER 2: VBAT = 4.2V (Full Charge 18650, R_bat=60mOhm, C_sys=32uF ESR=20mOhm)
+* ==============================================================================
+Vbat42    vbat_i42 0 DC 4.20
+Rbat42    vbat_i42 vbat_42 0.060
+R23_42    vbat_42  gate_42 100k
+V_sw42_i  gate_42  sw_n42  DC 0
+S_sw1_42  sw_n42   0       sw_cmd 0 SW_MECH
+
+V_q4_42i  vbat_42  q4s_42  DC 0
+M_q4_42   vbat_sw_42 gate_42 q4s_42 q4s_42 AO3401A
+D_bd_42   vbat_sw_42 q4s_42 D_BODY
+
+Rc_sys42  vbat_sw_42 csys42_n 0.020
+C_sys_42  csys42_n   0        32u IC=0
+R_adc_42  vbat_sw_42 0        200k
+R_stb_42  vbat_sw_42 0        84.0
+S_l2_42   vbat_sw_42 l2_42n   l2a_cmd 0 SW_LD
+R_l2_42   l2_42n     0        2.05
+S_l3_42   vbat_sw_42 l3_42n   l3a_cmd 0 SW_LD
+R_l3_42   l3_42n     0        1.32
+
+.options reltol=1e-4 abstol=1e-11 vntol=1e-6 method=gear
+.tran 5u 32m 0 5u UIC
+
+* --- Audit 1: SW1 Control Current (~37uA @ 3.7V, ~42uA @ 4.2V) ---
+.meas tran isw1_on_3v7   AVG i(V_sw37_i) FROM=4m TO=7.5m
+.meas tran isw1_on_4v2   AVG i(V_sw42_i) FROM=4m TO=7.5m
+.meas tran isw1_off_4v2  MAX i(V_sw42_i) FROM=0.5m TO=2.5m
+
+* --- Audit 2: 2.0A Full-Load Drop Vds, Current & Power Dissipation P_Q4 ---
+.meas tran iq4_2a_3v7    AVG i(V_q4_37i) FROM=9m TO=13.5m
+.meas tran vds_2a_3v7    AVG par('v(vbat_37)-v(vbat_sw_37)') FROM=9m TO=13.5m
+.meas tran pq4_2a_3v7    AVG par('(v(vbat_37)-v(vbat_sw_37))*i(V_q4_37i)') FROM=9m TO=13.5m
+
+.meas tran iq4_2a_4v2    AVG i(V_q4_42i) FROM=9m TO=13.5m
+.meas tran vds_2a_4v2    AVG par('v(vbat_42)-v(vbat_sw_42)') FROM=9m TO=13.5m
+.meas tran pq4_2a_4v2    AVG par('(v(vbat_42)-v(vbat_sw_42))*i(V_q4_42i)') FROM=9m TO=13.5m
+
+* --- Audit 2b: 3.0A Boost Peak Input Current Audit ---
+.meas tran iq4_3a_3v7    AVG i(V_q4_37i) FROM=14.5m TO=17.5m
+.meas tran vds_3a_3v7    AVG par('v(vbat_37)-v(vbat_sw_37)') FROM=14.5m TO=17.5m
+.meas tran pq4_3a_3v7    AVG par('(v(vbat_37)-v(vbat_sw_37))*i(V_q4_37i)') FROM=14.5m TO=17.5m
+
+.meas tran iq4_3a_4v2    AVG i(V_q4_42i) FROM=14.5m TO=17.5m
+.meas tran vds_3a_4v2    AVG par('v(vbat_42)-v(vbat_sw_42)') FROM=14.5m TO=17.5m
+.meas tran pq4_3a_4v2    AVG par('(v(vbat_42)-v(vbat_sw_42))*i(V_q4_42i)') FROM=14.5m TO=17.5m
+
+* --- Audit 3: OFF-State Isolation & Static Leakage ---
+.meas tran vbat_sw_off_init MAX v(vbat_sw_42) FROM=0.5m TO=2.8m
+.meas tran iq4_off_init     AVG i(V_q4_42i)   FROM=0.5m TO=2.8m
+.meas tran vbat_sw_off_end  MIN v(vbat_sw_42) FROM=30m TO=32m
+.meas tran iq4_off_end      AVG i(V_q4_42i)   FROM=30m TO=32m
+
+.control
+set filetype=ascii
+run
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/03_pmos_q4_waveforms.csv v(vbat_sw_37) v(vbat_sw_42) v(gate_37) v(gate_42) i(V_sw37_i) i(V_sw42_i) i(V_q4_37i) i(V_q4_42i) v(vbat_37) v(vbat_42)
+quit
+.endc
+.end

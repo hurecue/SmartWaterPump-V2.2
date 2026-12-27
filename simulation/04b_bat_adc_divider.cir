@@ -1,0 +1,40 @@
+* ==============================================================================
+* SmartWaterPump V2.2 - Simulation 4B: BAT_ADC 1:1 Divider + 100nF Anti-Alias
+* Solver: Ngspice 44.2 (Real DC Sweep + Transient Ripple Rejection SPICE)
+* Topology (exact V2.2 schematic):
+*   VBAT_SW (3.0V..4.2V) -> R11 (100k, 1%) -> BAT_ADC -> R12 (100k, 1%) || C10 (100nF) -> GND
+*   ESP32-C3 GPIO0 ADC1 input modeled as R_in=10Meg || C_sh=10pF
+* ==============================================================================
+
+Vbat_sw vbat_sw 0 DC 3.70 SIN(3.70 0.100 500)
+R11 vbat_sw bat_adc 100k
+R12 bat_adc 0 100k
+C10 bat_adc 0 100n IC=1.85
+R_adc_in bat_adc 0 10Meg
+C_adc_sh bat_adc 0 10p IC=1.85
+
+* Worst-case +1%/-1% tolerance corner (R11=-1%=99k, R12=+1%=101k -> V_max)
+R11_hi vbat_sw bat_adc_hi 99k
+R12_hi bat_adc_hi 0 101k
+C10_hi bat_adc_hi 0 100n IC=1.87
+
+* Worst-case -1%/+1% tolerance corner (R11=+1%=101k, R12=-1%=99k -> V_min)
+R11_lo vbat_sw bat_adc_lo 101k
+R12_lo bat_adc_lo 0 99k
+C10_lo bat_adc_lo 0 100n IC=1.83
+
+.dc Vbat_sw 3.0 4.2 0.05
+
+.control
+set filetype=ascii
+run
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/04b_bat_adc_dc_sweep.csv v(bat_adc) v(bat_adc_hi) v(bat_adc_lo)
+* Also run transient 500Hz 200mVpp battery ripple rejection verification
+tran 20u 40m 0 20u UIC
+meas tran vbat_pp  PP v(vbat_sw) FROM=20m TO=40m
+meas tran vadc_pp  PP v(bat_adc) FROM=20m TO=40m
+meas tran vadc_avg AVG v(bat_adc) FROM=20m TO=40m
+wrdata C:/Users/39653/Desktop/SmartWaterPump_V2.2_Simulation/04b_bat_adc_ripple.csv v(vbat_sw) v(bat_adc)
+quit
+.endc
+.end
